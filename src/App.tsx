@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { ContactForm } from './components/ContactForm'
 import { Reveal } from './components/Reveal'
 import { SiteHeader } from './components/SiteHeader'
+import { ValleyJourney } from './components/ValleyJourney'
 import { site } from './config/site'
 import { copy, scenes } from './content/de'
 import { useActiveScene } from './hooks/useActiveScene'
@@ -14,11 +15,6 @@ export default function App() {
   const activeScene = useActiveScene(sceneIds)
   const progress = useScrollProgress()
   const reducedMotion = usePrefersReducedMotion()
-  const activeMeta = useMemo(
-    () => scenes.find((scene) => scene.id === activeScene) ?? scenes[0],
-    [activeScene],
-  )
-
   useEffect(() => {
     document.title = `${site.name} — ${site.tagline}`
     const description = document.querySelector('meta[name="description"]')
@@ -35,22 +31,19 @@ export default function App() {
         {copy.skip}
       </a>
 
+      <ValleyJourney reducedMotion={reducedMotion} />
+
       <div className="progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
 
       <SiteHeader activeScene={activeScene} />
 
-      <p className="timecode" aria-hidden="true">
-        <span>{activeMeta.index}</span>
-        <span>{activeMeta.label}</span>
-      </p>
-
       <div className="grain" aria-hidden="true" />
 
       <main id="inhalt">
         <section className="scene scene-hero" id="auftakt" aria-labelledby="hero-title">
-          <div className="hero-frame">
+          <div className="hero-frame scene-panel">
             <p className="kicker">{copy.heroKicker}</p>
             <h1 id="hero-title">{copy.heroTitle}</h1>
             <p className="hero-lead">{copy.heroLead}</p>
@@ -64,11 +57,11 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div className="hero-sail" aria-hidden="true" />
         </section>
 
         <section className="scene" id="haltung" aria-labelledby="stance-title">
-          <Reveal className="scene-inner">
+          <div className="scene-ridge" aria-hidden="true" />
+          <Reveal className="scene-inner scene-panel">
             <p className="kicker">
               <span>02</span> {copy.stanceKicker}
             </p>
@@ -77,6 +70,7 @@ export default function App() {
             <ul className="stance-list">
               {copy.stancePoints.map((point) => (
                 <li key={point.title}>
+                  <img className="motif-icon" src={point.icon} alt="" width={48} height={48} />
                   <h3>{point.title}</h3>
                   <p>{point.text}</p>
                 </li>
@@ -85,8 +79,9 @@ export default function App() {
           </Reveal>
         </section>
 
-        <section className="scene" id="leistung" aria-labelledby="service-title">
-          <Reveal className="scene-inner">
+        <section className="scene scene-leistung" id="leistung" aria-labelledby="service-title">
+          <div className="scene-ridge" aria-hidden="true" />
+          <Reveal className="scene-inner scene-panel">
             <p className="kicker">
               <span>03</span> {copy.serviceKicker}
             </p>
@@ -95,6 +90,7 @@ export default function App() {
             <div className="service-grid">
               {copy.services.map((service) => (
                 <article key={service.title} className="panel">
+                  <img className="motif-icon" src={service.icon} alt="" width={48} height={48} />
                   <p className="panel-index">{service.index}</p>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
@@ -105,7 +101,8 @@ export default function App() {
         </section>
 
         <section className="scene" id="ablauf" aria-labelledby="process-title">
-          <Reveal className="scene-inner">
+          <div className="scene-ridge" aria-hidden="true" />
+          <Reveal className="scene-inner scene-panel">
             <p className="kicker">
               <span>04</span> {copy.processKicker}
             </p>
@@ -124,7 +121,8 @@ export default function App() {
         </section>
 
         <section className="scene scene-proof" id="beispiele" aria-labelledby="proof-title">
-          <Reveal className="scene-inner">
+          <div className="scene-ridge" aria-hidden="true" />
+          <Reveal className="scene-inner scene-panel">
             <p className="kicker">
               <span>05</span> {copy.proofKicker}
             </p>
@@ -159,7 +157,8 @@ export default function App() {
         </section>
 
         <section className="scene scene-contact" id="kontakt" aria-labelledby="contact-title">
-          <Reveal className="scene-inner contact-layout">
+          <div className="scene-ridge" aria-hidden="true" />
+          <Reveal className="scene-inner scene-panel contact-layout">
             <div>
               <p className="kicker">
                 <span>06</span> {copy.contactKicker}
@@ -175,10 +174,11 @@ export default function App() {
             </div>
             <ContactForm />
           </Reveal>
-          <footer className="site-footer">
+          <footer className="site-footer scene-panel">
             <p>{copy.footerRights}</p>
             <p>{copy.footerNote}</p>
           </footer>
+          <div className="scene-coda" aria-hidden="true" />
         </section>
       </main>
     </>

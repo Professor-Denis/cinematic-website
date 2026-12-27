@@ -5,7 +5,7 @@ export function useActiveScene(ids: readonly string[]) {
 
   useEffect(() => {
     const update = () => {
-      const marker = 120
+      const marker = Math.round(window.innerHeight * 0.38)
       let current = ids[0] ?? ''
       for (const id of ids) {
         const node = document.getElementById(id)

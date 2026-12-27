@@ -49,6 +49,8 @@ export function ContactForm() {
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((current) => ({ ...current, [key]: value }))
+    setError('')
+    setStatus('')
   }
 
   function validate() {

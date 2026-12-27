@@ -27,3 +27,5 @@ npm run preview
 ## Inhalt
 
 Alle sichtbaren Texte liegen in `src/content/de.ts`. Die Beispielblöcke sind als illustrativ gekennzeichnet und enthalten keine Kundennamen oder Kennzahlen.
+
+Die Landschaftsszenen liegen unter `public/illustrationen/`. Beim Scrollen wechselt die Seite von der Hügelkette über Streuobstwiese und Bachtal in den Nebel und weiter zum Aussichtsturm. Der Nebel verdichtet und lichtet sich mit der Scrollposition.

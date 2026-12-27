@@ -1,12 +1,12 @@
 import { site } from '../config/site'
 
 export const scenes = [
-  { id: 'auftakt', index: '01', label: 'Auftakt' },
-  { id: 'haltung', index: '02', label: 'Haltung' },
-  { id: 'leistung', index: '03', label: 'Leistung' },
-  { id: 'ablauf', index: '04', label: 'Ablauf' },
-  { id: 'beispiele', index: '05', label: 'Beispiele' },
-  { id: 'kontakt', index: '06', label: 'Kontakt' },
+  { id: 'auftakt', index: '01', label: 'Auftakt', place: 'Hügelkette' },
+  { id: 'haltung', index: '02', label: 'Haltung', place: 'Streuobstwiese' },
+  { id: 'leistung', index: '03', label: 'Leistung', place: 'Bach im Tal' },
+  { id: 'ablauf', index: '04', label: 'Ablauf', place: 'Nebel zieht auf' },
+  { id: 'beispiele', index: '05', label: 'Beispiele', place: 'Nebel im Tal' },
+  { id: 'kontakt', index: '06', label: 'Kontakt', place: 'Weg zum Turm' },
 ] as const
 
 export const nav = [
@@ -36,14 +36,17 @@ export const copy = {
     {
       title: 'Ein Vorhaben, kein Programmheft',
       text: 'Jedes Mandat beginnt mit einem Anwendungsfall, der im Alltag prüfbar ist.',
+      icon: '/illustrationen/icons/icon-huegel.png',
     },
     {
       title: 'Menschen bleiben in der Freigabe',
       text: 'Agenten bereiten vor. Entscheidung und Verantwortung bleiben bei Ihrem Team.',
+      icon: '/illustrationen/icons/icon-streuobst.png',
     },
     {
       title: 'Quellen vor Behauptung',
       text: 'Antworten und Entwürfe hängen an Ihren Unterlagen, nicht an allgemeinem Modellwissen.',
+      icon: '/illustrationen/icons/icon-tanne.png',
     },
   ],
   serviceKicker: 'Leistung',
@@ -55,21 +58,25 @@ export const copy = {
       index: '01',
       title: 'Strategie',
       text: 'Anwendungsfälle ordnen, Datenlage prüfen, entscheiden, was bleibt, was wartet und was gebaut wird.',
+      icon: '/illustrationen/icons/icon-huegel.png',
     },
     {
       index: '02',
       title: 'Eigene Agenten',
       text: 'Assistenten mit Zugriff auf Ihre Quellen, Ihre Sprache und Ihre Freigaberegeln — nicht auf ein offenes Chatfenster.',
+      icon: '/illustrationen/icons/icon-dorf.png',
     },
     {
       index: '03',
       title: 'Automatisierung',
       text: 'Abläufe zwischen Postfach, Fachsystem und Tabelle, die heute von Hand laufen und dabei Zeit und Fehler erzeugen.',
+      icon: '/illustrationen/icons/icon-bach.png',
     },
     {
       index: '04',
       title: 'Umsetzung',
       text: 'Schnittstellen, Tests, Übergabe und ein Betrieb, den Ihr Team versteht und weiterführen kann.',
+      icon: '/illustrationen/icons/icon-aussichtsturm.png',
     },
   ],
   processKicker: 'Ablauf',
